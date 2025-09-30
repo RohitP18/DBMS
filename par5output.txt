@@ -1,0 +1,188 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Mon Sep 29 22:13:49 2025
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Enter user-name: system
+Enter password:
+Last Successful login time: Mon Sep 29 2025 20:26:46 -07:00
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+Table created.
+
+SQL> select sydate from dual;
+select sydate from dual
+       *
+ERROR at line 1:
+ORA-00904: "SYDATE": invalid identifier
+
+
+SQL> select sysdate from dual;
+
+SYSDATE
+---------
+29-SEP-25
+SQL> Create Table stud(rollno number(3), name varchar(20), nameofbook varchar(20), dateissued date, status char(1));
+
+Table created.
+
+SQL> desc stud;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLLNO                                             NUMBER(3)
+ NAME                                               VARCHAR2(20)
+ NAMEOFBOOK                                         VARCHAR2(20)
+ DATEISSUED                                         DATE
+ STATUS                                             CHAR(1)
+
+SQL> alter table stud add primary key(rollno);
+
+Table altered.
+
+SQL> desc stud;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLLNO                                    NOT NULL NUMBER(3)
+ NAME                                               VARCHAR2(20)
+ NAMEOFBOOK                                         VARCHAR2(20)
+ DATEISSUED                                         DATE
+ STATUS                                             CHAR(1)
+
+SQL> insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status');
+Enter value for rollno: 101
+Enter value for name: Rohit
+Enter value for nameofbook: C Programmming
+Enter value for dateissued: 10-aug-25
+Enter value for status: I
+old   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status')
+new   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(101,'Rohit','C Programmming','10-aug-25','I')
+
+1 row created.
+
+SQL> insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status');
+Enter value for rollno: 102
+Enter value for name: Om
+Enter value for nameofbook: C++
+Enter value for dateissued: 12-aug-25
+Enter value for status: pending
+old   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status')
+new   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(102,'Om','C++','12-aug-25','pending')
+insert into stud(rollno,name,nameofbook,dateissued,status) values(102,'Om','C++','12-aug-25','pending')
+                                                                                             *
+ERROR at line 1:
+ORA-12899: value too large for column "SYSTEM"."STUD"."STATUS" (actual: 7,
+maximum: 1)
+
+
+SQL> insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status');
+Enter value for rollno: 102
+Enter value for name: Om
+Enter value for nameofbook: C++
+Enter value for dateissued: 12-aug-25
+Enter value for status: I
+old   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status')
+new   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(102,'Om','C++','12-aug-25','I')
+
+1 row created.
+
+SQL> insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status');
+Enter value for rollno: 103
+Enter value for name: Tushar
+Enter value for nameofbook: Java
+Enter value for dateissued: 22-aug-25
+Enter value for status: I
+old   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(&rollno,'&name','&nameofbook','&dateissued','&status')
+new   1: insert into stud(rollno,name,nameofbook,dateissued,status) values(103,'Tushar','Java','22-aug-25','I')
+
+1 row created.
+
+SQL> select * from stud;
+
+    ROLLNO NAME                 NAMEOFBOOK           DATEISSUE S
+---------- -------------------- -------------------- --------- -
+       101 Rohit                C Programmming       10-AUG-25 I
+       102 Om                   C++                  12-AUG-25 I
+       103 Tushar               Java                 22-AUG-25 I
+
+SQL> create table penelty(rollno number(3),rdate date,amount number(6,2));
+
+Table created.
+
+SQL> insert into penelty(rollno,rdate,amount) values (&rollno,'&rdate','&amount');
+Enter value for rollno: 101
+Enter value for rdate: 15-aug-25
+Enter value for amount: 120
+old   1: insert into penelty(rollno,rdate,amount) values (&rollno,'&rdate','&amount')
+new   1: insert into penelty(rollno,rdate,amount) values (101,'15-aug-25','120')
+
+1 row created.
+
+SQL> insert into penelty(rollno,rdate,amount) values (&rollno,'&rdate','&amount');
+Enter value for rollno: 102
+Enter value for rdate: 17-aug-25
+Enter value for amount: 250
+old   1: insert into penelty(rollno,rdate,amount) values (&rollno,'&rdate','&amount')
+new   1: insert into penelty(rollno,rdate,amount) values (102,'17-aug-25','250')
+
+1 row created.
+
+SQL> insert into penelty(rollno,rdate,amount) values (&rollno,'&rdate','&amount');
+Enter value for rollno: 103
+Enter value for rdate: 19-aug-25
+Enter value for amount: 190
+old   1: insert into penelty(rollno,rdate,amount) values (&rollno,'&rdate','&amount')
+new   1: insert into penelty(rollno,rdate,amount) values (103,'19-aug-25','190')
+
+1 row created.
+
+SQL> select * from penelty;
+
+    ROLLNO RDATE         AMOUNT
+---------- --------- ----------
+       101 15-AUG-25        120
+       102 17-AUG-25        250
+       103 19-AUG-25        190
+
+SQL> @C:\Users\ADMIN\Desktop\dbms\par.sql
+SP2-0310: unable to open file "C:\Users\ADMIN\Desktop\dbms\par.sql"
+SQL> @C:\Users\ppagar\Desktop\PLsql\pl.sql
+Enter value for r: 101
+old   9: r :=&r;
+new   9: r :=101;
+Enter value for bn: C Programmming
+old  10: bn :='&bn';
+new  10: bn :='C Programmming';
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from stud;
+
+    ROLLNO NAME                 NAMEOFBOOK           ISSUEDATE S
+---------- -------------------- -------------------- --------- -
+       101 Rohit                C Programmming      06-JUL-25 R
+       102 Om                   C++                 04-AUG-25 I
+       103 Tushar               Java                10-JUN-25 I
+
+SQL> select * from penelty;
+
+    ROLLNO RDATE         AMOUNT
+---------- --------- ----------
+       101 15-AUG-25        100
+       102 17-AUG-25         50
+       103 19-AUG-25        150
+       101 15-AUG-25       1650
+
+SQL> SELECT rollno,rdate,amount from fine where rollno =&r;
+Enter value for r: 102
+old   1: SELECT rollno,rdate,amount from fine where rollno =&r
+new   1: SELECT rollno,rdate,amount from fine where rollno =102
+
+    ROLLNO RDATE         AMOUNT
+---------- --------- ----------
+       102 17-AUG-25         50
+
+SQL>
